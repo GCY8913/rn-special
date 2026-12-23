@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>ReNu</title>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '28822328447441073');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=28822328447441073&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- 외부 아이콘 및 폰트/슬라이더 라이브러리 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <style>
+        /* 기본 초기화 */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #f9f9f9;
+            color: #222;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; border: 0; vertical-align: top; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 상단 고정 헤더 (680px 가운데 정렬) */
+        #hd {
+            position: fixed !important;
+            top: 0 !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 100% !important;
+            max-width: 680px !important; 
+            background: #fff !important; 
+            z-index: 999 !important;
+            margin: 0 !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box !important;
+        }
+
+        .container_header, .wrap_header, .banner-mini {
+            width: 100% !important;
+            max-width: 680px !important;    
+            margin: 0 auto !important;      
+            box-sizing: border-box !important;
+            position: relative !important;
+            left: 0 !important;
+            transform: none !important;
+        }
+
+        /* 상단 미니 프리미엄 배너 */
+        .banner-mini {
+            background: #FAF8F5 !important; 
+            padding: 12px 15px 14px !important;
+            text-align: center !important;
+            color: #222222 !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-bottom: 1px solid #EFECE6;
+        }
+
+        .banner-text {
+            font-size: 13px !important;
+            font-weight: 500 !important; 
+            letter-spacing: -0.5px;
+            color: #333333;
+        }
+
+        .banner-text .highlight-implant {
+            color: #7C3AED !important; 
+            font-weight: 700 !important;
+        }
+
+        /* 둥근 메뉴 칩(버튼) 리스트 */
+        .banner-menu-chips {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            margin-top: 2px;
+            flex-wrap: wrap;
+        }
+
+        .banner-menu-chips a {
+            display: inline-block;
+            background: #ffffff !important;
+            color: #444444 !important;
+            font-size: 12.5px !important;
+            font-weight: 600 !important;
+            padding: 5px 12px !important;
+            border-radius: 20px !important; 
+            text-decoration: none !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            border: 1px solid #E5E0D8;
+            transition: all 0.2s ease;
+            letter-spacing: -0.4px;
+        }
+
+        .banner-menu-chips a:hover {
+            background: #7C3AED !important; 
+            color: #ffffff !important;
+            border-color: #7C3AED !important;
+            transform: translateY(-1px);
+        }
+
+        /* 로고 영역 배치 */
+        .wrap_header {
+            background: #ffffff !important;
+        }
+
+        .wrap_header .header {
+            display: flex !important;
+            justify-content: space-between !important; 
+            align-items: center !important;
+            position: relative !important;
+            width: 100% !important;
+            height: 64px !important;
+            padding: 0 15px !important;    
+            box-sizing: border-box !important;
+        }
+
+        .wrap_header .header .logo {
+            max-height: 32px !important;
+            width: auto !important;
+            display: block;
+        }
+
+        .header-left-space {
+            width: 70px;
+        }
+
+        .header-quick-btns {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            width: 70px;
+            gap: 6px;
+        }
+
+        .header-quick-btns a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 12.5px;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+            transition: transform 0.2s ease, filter 0.2s;
+        }
+
+        .header-quick-btns a:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .hq-kakao { background-color: #fee500; color: #191919 !important; }
+        .hq-tel   { background-color: #00b488; } 
+
+        /* 메인 본문 래퍼 */
+        #wrapper {
+            margin-top: 136px !important; 
+            max-width: 680px !important;
+            width: 100% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            background: #fff;
+            box-sizing: border-box !important;
+            box-shadow: 0 0 20px rgba(0,0,0,0.03);
+        }
+
+        #container_wr, #container {
+            width: 100% !important;
+            max-width: 680px !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 유튜브 쇼츠 가로 스크롤 영역 */
+        .shorts-scroll-container {
+            display: flex !important;
+            overflow-x: auto !important;
+            gap: 12px !important;
+            padding: 0 16px 24px 16px !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            -webkit-overflow-scrolling: touch;
+        }
+        .shorts-scroll-container::-webkit-scrollbar {
+            height: 6px; 
+        }
+        .shorts-scroll-container::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+            margin: 0 16px;
+        }
+        .shorts-scroll-container::-webkit-scrollbar-thumb {
+            background: #ff0000; 
+            border-radius: 4px;
+        }
+        .shorts-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #cc0000; 
+        }
+
+        .shorts-item {
+            flex: 0 0 200px !important;
+            width: 200px !important;
+            min-width: 200px !important;
+            height: 355px !important;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .shorts-item iframe {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            border: none !important;
+        }
+
+        /* 유튜브 일반 가로 영상 (16:9 비율 유지) */
+        .video-container {
+            position: relative !important;
+            width: 100% !important;
+            padding-bottom: 56.25% !important;
+            height: 0 !important;
+            background: #000 !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+        }
+        .video-container iframe {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            border: none !important;
+        }
+
+        /* 푸터 스타일 */
+        #ft {
+            background-color: #f5f7f5;
+            border-top: 1px solid #e3e8e3;
+            color: #666e66;
+            padding: 22px 20px 115px 20px;
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        #ft_wr {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            text-align: left;
+        }
+
+        .ft-info {
+            font-size: 11px;
+            line-height: 1.65;
+            color: #778177;
+            margin: 0;
+            font-weight: 300;
+        }
+
+        .ft-info .ft-item {
+            display: inline-block;
+        }
+
+        .ft-info .ft-bar {
+            display: inline-block;
+            padding: 0 6px;
+            color: #cbd5cb;
+            font-size: 9.5px;
+            vertical-align: middle;
+        }
+
+        #ft_copy {
+            width: 100%;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ebf0eb;
+            font-size: 10.5px;
+            color: #949e94;
+            text-align: left;
+            font-weight: 300;
+        }
+
+        #ft_copy b {
+            font-weight: 400;
+            color: #555f55;
+        }
+
+        @media (max-width: 768px) {
+            #ft {
+                padding: 18px 16px 110px 16px;
+            }
+            .ft-info {
+                font-size: 10px;
+                line-height: 1.6;
+            }
+            .ft-info .ft-bar {
+                padding: 0 4px;
+            }
+        }
+
+        /* 하단 고정 빠른 상담 바 */
+        .cpa-cta-wrap, .cpa-sub-cta-wrap {
+            width: 100% !important;
+            max-width: 680px !important;
+            margin: 0 auto !important; 
+            position: fixed !important; 
+            bottom: 0 !important; 
+            left: 50% !important; 
+            transform: translateX(-50%) !important;
+            right: auto !important;
+            padding: 12px 15px 18px 15px;
+            background: linear-gradient(to top, rgba(255,255,255,0.98) 75%, rgba(255,255,255,0) 100%) !important;
+            text-align: center; 
+            z-index: 9999;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .cpa-sub-cta-wrap.is-hidden, .cpa-cta-wrap.is-hidden {
+            display: none !important;
+        }
+
+        .btn-main-cta {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #1E1E22 0%, #2D2D35 100%) !important;
+            border: 1.5px solid #1E1E22 !important;
+            border-radius: 12px !important;
+            padding: 16px 20px !important;
+            font-size: 15.5px !important;
+            font-weight: 700 !important;
+            color: #ffffff !important;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(30, 30, 34, 0.25);
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            letter-spacing: -0.3px;
+        }
+
+        .btn-main-cta:hover {
+            background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%) !important;
+            border-color: #7C3AED !important;
+            transform: translateY(-2px);
+        }
+
+        .cta-btns-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto 6px auto;
+        }
+
+        .btn-cta-link {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ffffff !important;
+            border: 1.5px solid #111111 !important;
+            border-radius: 10px !important;
+            padding: 14px 12px !important;
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+            color: #111111 !important;
+            text-decoration: none !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .btn-cta-link:hover {
+            background: #f8f6f2 !important;
+            border-color: #7C3AED !important;
+            color: #7C3AED !important;
+        }
+
+        .kakao-icon {
+            color: #FEE500 !important;
+            background: #111111 !important;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 11px;
+        }
+
+        .phone-icon {
+            color: #00b488;
+            font-size: 14px;
+        }
+
+        .sub-cta-close-text {
+            background: none;
+            border: none;
+            font-size: 12px;
+            color: #777777;
+            cursor: pointer;
+            padding: 4px;
+            margin-top: 2px;
+            letter-spacing: -0.3px;
+        }
+        .sub-cta-close-text:hover {
+            color: #111111;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 고정 헤더 영역 -->
+    <header id="hd">
+        <div class="container_header">
+            <div class="wrap_header">
+                <div class="header">
+                    <div class="header-left-space"></div>
+                    <a href="./index.html">
+                        <img class="logo" src="./img/header_logo.png" alt="공식 브랜드">
+                    </a>
+                    <div class="header-quick-btns">
+                        <a href="http://pf.kakao.com/_xcZxoNT/chat" target="_blank" class="hq-kakao" title="카카오톡 문의" rel="noopener noreferrer">
+                            <i class="fa-comment fa-solid"></i>
+                        </a>
+                        <a href="tel:02-549-0119" class="hq-tel" title="전화 문의">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 미니 배너 및 후기 메뉴 칩 영역 -->
+            <div class="banner-mini">
+                <span class="banner-text">1:1 맞춤 프라이빗 안내 · <span class="highlight-implant">ReNu 스페셜</span></span>
+                <div class="banner-menu-chips">
+                    <a href="https://renups.clinic/board/magazine3/list.html?board_no=3001" target="_blank" rel="noopener noreferrer">자필 후기</a>
+                    <a href="https://renups.clinic/board/magazine/list.html?board_no=8" target="_blank" rel="noopener noreferrer">B&A</a>
+                    <a href="https://www.instagram.com/renu__plastic/" target="_blank" rel="noopener noreferrer">인스타 후기</a>
+                    <a href="https://www.youtube.com/@renu6526/shorts" target="_blank" rel="noopener noreferrer">유튜브 후기</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. 평소에 기본 노출되는 하단 빠른 상담 바 -->
+    <div id="cpaSubCtaWrap" class="cpa-sub-cta-wrap">
+        <div class="cta-btns-row">
+            <a href="http://pf.kakao.com/_xcZxoNT/chat" target="_blank" class="btn-cta-link btn-kakao-quick" rel="noopener noreferrer">
+                <i class="fa-comment fa-solid kakao-icon"></i> 빠른 카톡 문의
+            </a>
+            <a href="tel:02-549-0119" class="btn-cta-link btn-call-quick">
+                <i class="fa-solid fa-phone phone-icon"></i> 전화 문의하기
+            </a>
+        </div>
+        <button type="button" id="subCtaClose" class="sub-cta-close-text">닫기 ×</button>
+    </div>
+
+    <!-- 2. 닫기를 누르면 나타나는 메인 CTA 버튼 (초기 비노출) -->
+    <div id="cpaCtaWrap" class="cpa-cta-wrap is-hidden">
+        <button type="button" id="mainCtaBtn" class="btn-main-cta">
+            💬 비용, 혜택 등 무엇이든 물어보세요 >
+        </button>
+    </div>
+
+    <!-- 메인 본문 시작 -->
+    <div id="wrapper">
+        <div id="container_wr">
+            <div id="container" style="padding-top: 0px !important;">
+                <div class="landing-wrap" style="max-width: 680px; margin: 0 auto; background: #fff; box-sizing: border-box; overflow-x: hidden;">
+                    <section style="display: flex; flex-direction: column; width: 100%;">
+                        
+                        <!-- 1 ~ 4번 이미지 순차 삽입 -->
+                        <img src="./img/augmentation/1.jpg" alt="안내 이미지 1" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/2.png" alt="안내 이미지 2" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/3.jpg" alt="안내 이미지 3" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/4.gif" alt="안내 이미지 4" style="width: 100%; height: auto; display: block;">
+                        
+                        <!-- ReNu Shorts 섹션 타이틀 및 유튜브 쇼츠 가로 스크롤 영역 -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 24px 20px 12px 20px; box-sizing: border-box;">
+                            <h3 style="margin: 0; font-family: 'Pretendard', sans-serif; font-size: 18px; font-weight: 700; color: #111; text-align: left;">
+                                ReNu Shorts
+                            </h3>
+                        </div>
+
+                        <div class="shorts-scroll-container">
+                            <div class="shorts-item">
+                                <iframe src="https://www.youtube.com/embed/CE2gLa7ea7s?loop=1&playlist=CE2gLa7ea7s" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="shorts-item">
+                                <iframe src="https://www.youtube.com/embed/nDYeDTPpbnI?loop=1&playlist=nDYeDTPpbnI" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="shorts-item">
+                                <iframe src="https://www.youtube.com/embed/WyVQFYq_-yM?loop=1&playlist=WyVQFYq_-yM" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="shorts-item">
+                                <iframe src="https://www.youtube.com/embed/DtXDdbZt9qM?loop=1&playlist=DtXDdbZt9qM" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="shorts-item">
+                                <iframe src="https://www.youtube.com/embed/Sn7StExlEGw?loop=1&playlist=Sn7StExlEGw" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <!-- 6 ~ 8번 이미지 순차 삽입 -->
+                        <img src="./img/augmentation/6.jpg" alt="안내 이미지 6" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/7.jpg" alt="안내 이미지 7" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/8.jpg" alt="안내 이미지 8" style="width: 100%; height: auto; display: block;">
+
+                        <!-- 8.jpg 아래 유튜브 일반 영상 삽입 (OtjSDd9u8P0) -->
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/OtjSDd9u8P0?rel=0" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+
+                        <!-- 9 ~ 17번 이미지 순차 삽입 -->
+                        <img src="./img/augmentation/9.jpg" alt="안내 이미지 9" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/10.jpg" alt="안내 이미지 10" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/11.gif" alt="안내 이미지 11" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/12.jpg" alt="안내 이미지 12" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/13.jpg" alt="안내 이미지 13" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/14.gif" alt="안내 이미지 14" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/15.jpg" alt="안내 이미지 15" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/16.jpg" alt="안내 이미지 16" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/17.jpg" alt="안내 이미지 17" style="width: 100%; height: auto; display: block;">
+
+                        <!-- 17.jpg 아래 유튜브 일반 영상 삽입 (spjS-fif9BI) -->
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/spjS-fif9BI?rel=0" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+
+                        <!-- 18 ~ 21번 이미지 순차 삽입 -->
+                        <img src="./img/augmentation/18.jpg" alt="안내 이미지 18" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/19.jpg" alt="안내 이미지 19" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/20.jpg" alt="안내 이미지 20" style="width: 100%; height: auto; display: block;">
+                        <img src="./img/augmentation/21.jpg" alt="안내 이미지 21" style="width: 100%; height: auto; display: block;">
+
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 하단 푸터 시작 -->
+    <footer>
+        <div id="ft">
+            <div id="ft_wr">
+                <div class="ft-info">
+                    <span class="ft-item">사업자명 : 리뉴외과</span>
+                    <span class="ft-bar">|</span>
+                    <span class="ft-item">대표 : 최재영</span>
+                    <span class="ft-bar">|</span>
+                    <span class="ft-item">전화 : 02-549-0119 | 010-7338-7677</span><br>
+                    <span class="ft-item">주소 : 서울특별시 강남구 도산대로 335(신사동) 제이메디타워 11층, 12층</span>
+                    <span class="ft-bar">|</span>
+                    <span class="ft-item">사업자등록번호 : 741-02-01268</span>
+                </div>
+                <div id="ft_copy">Copyright © <b>ReNu</b> All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script>
+    // 1. 헤더 스크롤 감지
+    (function() {
+        const header = document.querySelector('.container_header');
+        if (!header) return;
+        let trigger = header.offsetHeight;
+        const updateTrigger = () => { trigger = header.offsetHeight; };
+        window.addEventListener('resize', updateTrigger);
+        window.addEventListener('orientationchange', updateTrigger);
+
+        let ticking = false;
+        const onScroll = () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    header.classList.toggle('scrolled', window.scrollY > trigger);
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+    // 2. 하단 고정 빠른 상담 바 토글 & 클릭 이벤트 전송
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctaWrap = document.getElementById('cpaCtaWrap');
+        const subCtaWrap = document.getElementById('cpaSubCtaWrap');
+        const mainBtn = document.getElementById('mainCtaBtn');
+        const subCloseBtn = document.getElementById('subCtaClose');
+        
+        if (ctaWrap && subCtaWrap && mainBtn) {
+            subCloseBtn?.addEventListener('click', function() {
+                subCtaWrap.classList.add('is-hidden');
+                ctaWrap.classList.remove('is-hidden');
+            });
+
+            mainBtn.addEventListener('click', function() {
+                ctaWrap.classList.add('is-hidden');
+                subCtaWrap.classList.remove('is-hidden');
+            });
+        }
+
+        // 카톡 버튼 클릭 시: CompleteRegistration + click_kakao_cta 동시 발동
+        document.querySelectorAll('a[href*="pf.kakao.com"]').forEach(function(el) {
+            el.addEventListener('click', function() {
+                if (typeof fbq === 'function') {
+                    fbq('track', 'CompleteRegistration');
+                    fbq('trackCustom', 'click_kakao_cta');
+                }
+            });
+        });
+
+        // 전화 버튼 클릭 시: CompleteRegistration + click_call_cta 동시 발동
+        document.querySelectorAll('a[href^="tel:"]').forEach(function(el) {
+            el.addEventListener('click', function() {
+                if (typeof fbq === 'function') {
+                    fbq('track', 'CompleteRegistration');
+                    fbq('trackCustom', 'click_call_cta');
+                }
+            });
+        });
+
+        // 3. Swiper 초기화 (추후 슬라이드 추가 시 동작)
+        const swiperEl = document.querySelector('.swiper-renu-cases');
+        if (swiperEl) {
+            const currentEl = document.querySelector('.renu-custom-pagination .current-page');
+            new Swiper('.swiper-renu-cases', {
+                slidesPerView: 1,
+                spaceBetween: 0,
+                loop: true,
+                autoplay: {
+                    delay: 3500,
+                    disableOnInteraction: false,
+                },
+                on: {
+                    slideChange: function() {
+                        let realIdx = this.realIndex + 1;
+                        if (currentEl) {
+                            currentEl.textContent = realIdx;
+                        }
+                    }
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>
